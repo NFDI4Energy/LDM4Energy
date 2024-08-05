@@ -46,7 +46,7 @@ def get_local_datasets_for_services(user, service_id, ds_list=''):
                                                'id': 'LUH'},
                'RADAR (Research Data Repository)': {'name': 'RADAR',
                          'id': 'RDR'},
-               'PANGAEA (Data Publisher for Earth & Environmental Science)': {'name': 'PANGEA',
+               'PANGEA (Data Publisher for Earth & Environmental Science)': {'name': 'PANGEA',
                          'id': 'PNG'}
                }
     selected_ds = DSQuery.read_datasets_for_service(service_id)
@@ -235,7 +235,6 @@ def add_datasets_served_to_service(serv_dict):
 
     dsets = []
     if ds_list:
-
         try:
             user = toolkit.g.user
         except:

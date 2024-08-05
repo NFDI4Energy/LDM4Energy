@@ -171,7 +171,6 @@ attribute with the form `ckan-X.Y` -->
     <field name="subject_areas" type="string" indexed="true" stored="true" multiValued="true"/>
     <field name="related_identifiers" type="string" indexed="true" stored="true" multiValued="true"/>
 
-
     <dynamicField name="*_date" type="date" indexed="true" stored="true" multiValued="false"/>
 
     <dynamicField name="extras_*" type="text" indexed="true" stored="true" multiValued="false"/>
