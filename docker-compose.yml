@@ -8,10 +8,12 @@ volumes:
   pg_data:
   solr_data:
   jupyterhub_data:
+  kg_data:
 
 services:
   ckan:
     container_name: ckan
+    restart: unless-stopped
     image: ckan
     build:
       context: ./
@@ -22,7 +24,6 @@ services:
           - CKAN_HOME_L=${CKAN_HOME}
           - CKAN_STORAGE_PATH_L=${CKAN_STORAGE_PATH}
           - CKAN_VER=${CKAN_VERSION}
-
     links:
       - db
       - solr
@@ -50,10 +51,10 @@ services:
     networks:
       - ldmnetwork
 
-
   db:
     build: ./postgresql-loaded/
     container_name: db
+    restart: unless-stopped
     image: postgresql:loaded
     environment:
       - DS_RO_PASS=${DATASTORE_READONLY_PASSWORD}
@@ -67,6 +68,7 @@ services:
       
   solr:
     container_name: solr
+    restart: unless-stopped
     build: 
       context: ./solr/
     image: ckan/ckan-solr:2.10
@@ -80,6 +82,7 @@ services:
   redis:
     container_name: redis
     image: redis:6.0.9
+    restart: unless-stopped
     networks:
       - ldmnetwork
  
@@ -101,6 +104,7 @@ services:
 
   jupyterhub:
     container_name: jupyterhub
+    restart: unless-stopped
     build: 
       context: ./jupyterhub/
       args:
@@ -121,9 +125,18 @@ services:
     networks:
       - ldmnetwork
 
-      
-      
+  ldm_kg:
+    container_name: ldm_kg
+    image: kemele/virtuoso:7-stable
+    restart: unless-stopped
+    ports:
+      - "8890:8890"
+    volumes:
+      - kg_data:/data
+    networks:
+      - ldmnetwork
 
 networks:
   ldmnetwork:  
     external: true
+

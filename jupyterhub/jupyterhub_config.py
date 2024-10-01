@@ -1,13 +1,12 @@
 from dockerspawner import DockerSpawner
-# from nativeauthenticator import NativeAuthenticator
 import os
 import sys
 from tornado import web, gen
-# from subprocess import check_call
 from traitlets import Unicode
-from jupyterhub.auth import Authenticator  # DummyAuthenticator #Authenticator
-from urllib.parse import urlparse
+from jupyterhub.auth import Authenticator
+from urllib.parse import urlparse, parse_qs
 import requests
+import re
 
 
 path_file = 'guest_list.txt'
@@ -23,23 +22,11 @@ def get_guest_list():
     return user_list
 
 
-def remove_user_from_ckan(username):
-    ckan_url = 'http://ckan:6500/rm_session_user'
-    data = {'username': username}
-
-    response = requests.post(ckan_url, json=data)
-
-    if response.status_code == 200:
-        print('Session removed successfully from CKAN user_session dictionary')
-    else:
-        print('Failed to remove session from CKAN user_session dictionary')
-
-
 c.Authenticator.auto_login = True
 c.JupyterHub.allow_named_servers = True
 
 c.JupyterHub.bind_url = 'http://localhost:8000'
-c.JupyterHub.base_url = '/ldmjupyter'
+c.JupyterHub.base_url = os.getenv('CKAN_JUPYTERHUB_BASE_URL')
 
 
 class DummyAuthenticator(Authenticator):
@@ -58,15 +45,27 @@ class DummyAuthenticator(Authenticator):
     def authenticate(self, handler, data):
         # Get the request URI
         uri = handler.request.uri
-        # Parse the URI to extract the username
+
+        # Parse the URI to extract the query string
         parsed_uri = urlparse(uri)
         # example parsed_uri: ParseResult(scheme='', netloc='', path='/hub/login', params='', query='next=%2Fhub%2Fuser%2Fguest1%2Fnotebooks%2F31614c67-8577-4cef-bd55-a6a18d58d02c_2022-12-27t112011140519.ipynb', fragment='')
-        parts = parsed_uri.query.split('%2F')
-        username = parts[4]  # username is the four part of the path
-        return username
+        query_params = parse_qs(parsed_uri.query)
+
+        # Extract the 'next' parameter from the query string
+        next_param = query_params.get('next', [None])[0]
+
+        if next_param:
+            # Use regex to find '/user/<username>/' pattern
+            match = re.search(r'/user/([^/]+)/', next_param)
+            if match:
+                username = match.group(1)
+                return username
+            else:
+                return None
+        else:
+            return None
 
 
-# c.JupyterHub.authenticator_class = NativeAuthenticator #CustomNativeAuthenticator  #NativeAuthenticator
 c.JupyterHub.authenticator_class = DummyAuthenticator
 
 c.GenericOAuthenticator.enable_auth_state = True
@@ -74,7 +73,7 @@ c.Spawner.http_timeout = 300
 c.JupyterHub.log_level = 'DEBUG' # 'WARN'
 c.JupyterHub.hub_ip = '0.0.0.0'
 
-c.DockerSpawner.network_name = 'ldmnetwork'
+c.DockerSpawner.network_name = os.getenv('CKAN_NETWORK')
 
 c.DockerSpawner.remove = True
 c.DockerSpawner.stop = True
@@ -87,7 +86,7 @@ class GuestDockerSpawner(DockerSpawner):
     def start(self):
         if self.user.name in self.user_list:
             # add team volume to volumes
-            self.volumes['/data/LDM_Installer/LDM_Docker_Server_Installed/docker/LDM_data/docker_ckan_storage/notebook'] = {
+            self.volumes[os.getenv('CKAN_STORAGE_NOTEBOOK')] = {
             # self.volumes['/var/lib/docker/volumes/docker_ckan_storage/_data/notebook'] = {
                 # self.volumes['/var/lib/ckan/notebook'] = {
                 'bind': self.notebook_dir, #'/home/shared',
@@ -106,26 +105,22 @@ class GuestDockerSpawner(DockerSpawner):
                 'mode': 'ro',  # or ro for read-only; rw
             }
             # self.notebook_dir = '/home/shared'
-        return super().start()
+        return super().start() #return super().start()
 
 
 c.JupyterHub.spawner_class = GuestDockerSpawner  # DockerSpawner
 # c.NativeAuthenticator.create_system_users = True
 
-# c.Spawner.args = ['--NotebookApp.tornado_settings={"headers":{"Content-Security-Policy": "frame-ancestors * self 0.0.0.0:5000"}}']
-# c.JupyterHub.tornado_settings = { 'headers': { 'Content-Security-Policy': "frame-ancestors * self 0.0.0.0:5000"} }
-# self host_ip:port
+
 c.Spawner.args = ['--NotebookApp.tornado_settings={"headers":{"Content-Security-Policy": "frame-ancestors *;"}}']
 c.JupyterHub.tornado_settings = {'headers': {'Content-Security-Policy': "frame-ancestors *;"}}
 
 
-# notebook_dir = os.environ.get('CKAN_STORAGE_PATH') +'/notebook' #or '/home/jovyan/work'
 notebook_dir = '/home/jovyan/work'
 c.DockerSpawner.notebook_dir = notebook_dir  # 'LDM_examples_files/RESOURCES/jupyternotebooks/notebook'
 
-# c.DockerSpawner.volumes = { 'jupyterhub-user-{username}': notebook_dir }
 
-c.DockerSpawner.image = "jupyter/datascience-notebook:2023-10-20"
+c.DockerSpawner.image = "jupyter/datascience-notebook:latest"
 c.Spawner.mem_limit = '1G'
 # Persistence
 c.JupyterHub.db_url = "sqlite:///data/jupyterhub.sqlite"
@@ -148,9 +143,8 @@ c.JupyterHub.services = [
         'command': [
             sys.executable,
             '-m', 'jupyterhub_idle_culler',
-            '--timeout=180',
-#            '--cull-every=120', # Check every x minutes
-#            '--cull-users', # Cull users
+            '--timeout=1200',
+            '--cull-users', # Cull users
 #            '--remove-users' # Remove users
         ],
     },
@@ -169,10 +163,11 @@ c.JupyterHub.load_roles = [
     }
 ]
 
+# c.DockerSpawner.post_stop_hook = GuestDockerSpawner.post_stop_hook
+
 # Shutdown user servers on logout
 c.JupyterHub.shutdown_on_logout = True
 
-# c.Application.log_level = 'INFO'
 
 # http://localhost:8000/hub/authorize
 # http://localhost:8000/user/myadmin/lab

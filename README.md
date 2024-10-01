@@ -1,144 +1,49 @@
+# The Leibniz Data Manager (LDM)
 
-# LDM Service Setup Guide
+The Leibniz Data Manager (LDM) is an open source and free web-based application for Research Data Management (RDM). LDM delivers different distributions to best fit the specific requirements of various customers, e.g., institutes and research groups performing RDM in various scientific disciplines. The LDM distributions are designed, maintained, and curated by  [TIB](https://www.tib.eu/en/)  and  [L3S](https://www.l3s.de/en).
 
-This guide provides step-by-step instructions for setting up an LDM Service using NGINX as a reverse proxy, configuring environment variables, setting up CKAN entry points, managing Docker containers, and updating configuration files.
+The prototype currently offers the following functions for the visualization of research data:
 
-## Table of Contents
+Supports data collections and publications  with different formats
+Different views on the same data set (2D and 3D support)
+Visualization of Auto CAD files
+Jupyter Notes for demonstrating live code
+RDF Description of data collections
+The file specific viewers were implemented using CKAN (Comprehensive Knowledge Archive Network) plugins to render existing viewers for the datasets included in the CKAN instance.
 
-- [1. NGINX Reverse Proxy Configuration](#1-nginx-reverse-proxy-configuration)
-- [2. Environment File Configuration](#2-environment-file-configuration)
-- [3. CKAN Entry Point Configuration](#3-ckan-entry-point-configuration)
-- [4. Docker Containers Management](#4-docker-containers-management)
-- [5. Configuration File Update](#5-configuration-file-update)
-- [6. Final Step](#6-final-step)
+The RDM arelated concepts, the LDM distributions, and the deployment methods are explained in the projects wiki on GitHub.
 
-## 1. NGINX Reverse Proxy Configuration
+Besides the Leibniz Data Manager, TIB provides further services around research data management for institutions and researchers. This includes a DOI service, support in choosing the right repositories, and in publishing and archiving research data, as well as training and advisory services. Please refer to our homepage for a full service description: https://www.tib.eu/en/publishing-archiving/research-data/
 
-### Remove Apache2 (If Installed)
+More info about the LDM project can be found on the [TIB webpage](https://projects.tib.eu/datamanager/).
 
-To ensure NGINX works correctly, remove Apache2 from your server:
+Please, contact us at [service.ldm@tib.eu](service.ldm@tib.eu) if you have comments or questions.
 
-```bash
-sudo apt autoremove
-sudo apt remove apache2.*
-```
 
-### Install NGINX
+# LDM Features
 
-Install NGINX if it is not already installed:
+![LDM Architecture](ArchitectureLDM.png)
 
-```bash
-sudo apt update
-sudo apt install nginx
-```
 
-### Configure NGINX for LDM Service
+## Wikidata Explorer Feature
+With this feature the user is able to extend CSV datasets with existing information in the Wikidata KG. The tool applies entity linking to all concepts in the same column and enable the user to use the extracted entities to extend the dataset. Here below is a demo video of how the tool works: [Video](https://service.tib.eu/ldmservice/dataset/66e93a29-1dc3-48a3-9611-02c29e221cec/resource/fa0b0487-fee8-43f6-a7bc-23657e8e5f53/download/ldm-falcon.mp4)
 
-1. Create a configuration file for your website:
+## Live Code
+This feature enables users to create, share, and execute live code interactively. We use JupyterHub, which allows multiple users to use the Jupyter Notebook and manages a separate Jupyter environment for each user. The feature facilitates exploratory data analysis and visualization of code outputs. Furthermore, it is ideal for teaching and data science. Here below is a demo video of how the tool works: [Video](https://service.tib.eu/ldmservice/dataset/fe99ccfb-f888-40aa-b31c-f855a29159a6/resource/2b6b7e42-035e-4d87-8538-1a5f396d5c74/download/live_code_demo.mp4)
 
-    ```bash
-    nano /etc/nginx/sites-available/ldmservice
-    ```
 
-2. Add the following content to the file:
+## Federated Search
+This feature enables users to execute SPARQL queries over a federation of ORKGs, i.e., retrieving answers from multiple KGs with a single query. DeTrusty decomposes the query and retrieves the answers from the appropriate KGs. The federation includes but is not limited to the LDM KG and the ORKG. Here below is a demo video of how the tool works: [Video](https://service.tib.eu/ldmservice/dataset/f2046c00-836e-487a-b57c-bc892e9368d1/resource/01af5e1c-0eae-45ab-b64d-43812881722e/download/fedorkg.mp4)
 
-    ```nginx
-    server {
-        listen 80;
-        server_name coypuldm21.service.tib.eu; # Replace with your server's domain name
+## Datasets Comparison
+This feature enables users to compare the data of multiple CSV datasets. The feature allows the users to analyze the combined data in a table. Moreover, the feature is capable of producing different plots putting selected attributes into perspective. Here below is a demo video of how the tool works: [Video](https://service.tib.eu/ldmservice/dataset/7fa08901-7fb5-43cc-880f-ccc6b0530aff/resource/2ca58284-3a9c-452f-b505-7952e60fb458/download/datacomparison.mp4)
 
-        location /ldm_coypu/ldmservice/ { 
-            # Important: Replace the paths as per your actual configuration
-            rewrite ^/ldm_coypu/ldmservice/(.*)$ /ldm_coypu/ldmservice/$1 redirect;
-            add_header 'Access-Control-Allow-Origin' '*';
-            rewrite /ldm_coypu/ldmservice(.*) $1 break;
-            proxy_pass http://localhost:5000;
-            # Timeout and body size configurations
-            proxy_connect_timeout 600;
-            proxy_send_timeout 600;
-            proxy_read_timeout 600;
-            send_timeout 600;
-            client_max_body_size 2000M;
-            # Header configurations
-            proxy_set_header X-Forwarded-For $remote_addr;
-            proxy_set_header Host $host;
-            # Cache configurations
-            proxy_cache_bypass $cookie_auth_tkt;
-            proxy_no_cache $cookie_auth_tkt;
-            proxy_cache_valid 30m;
-            proxy_cache_key $host$scheme$proxy_host$request_uri;
-        }
+## Enhancing Links between ORKG KGs
+By adding the DOI of the paper that defines the dataset to the LDM, a link to the corresponding paper in the ORKG will added to the dataset. Here below is a demo video of how the tool works: [Video](https://service.tib.eu/ldmservice/dataset/1187f2d4-25cb-45eb-b5bd-01b2957f26b1/resource/30167b3c-a543-4f9c-bea3-67099727ec2d/download/ldm_orkg.mp4)
 
-        location /ldm_coypu/ldmjupyter/ {
-            proxy_pass http://localhost:8000;
-            # Header configurations
-            proxy_set_header Host $host;
-            proxy_set_header X-Real-IP $remote_addr;
-            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-            proxy_set_header X-Forwarded-Proto $scheme;
-        }
-    }
-    ```
 
-3. Enable the website in NGINX:
 
-    ```bash
-    sudo ln -s /etc/nginx/sites-available/ldmservice /etc/nginx/sites-enabled/
-    ```
 
-4. Check for any configuration errors:
 
-    ```bash
-    sudo nginx -t
-    ```
 
-5. If no issues are found, restart NGINX to apply the changes:
 
-    ```bash
-    sudo systemctl restart nginx
-    ```
-
-## 2. Environment File Configuration
-
-Update the `.env` file in the root directory where the LDM Docker files are located, changing the following parameters:
-
-```dotenv
-CKAN_SITE_URL=https://service.tib.eu/ldm_coypu/ldmservice/
-CKAN_JUPYTERNOTEBOOK_URL=https://service.tib.eu/ldm_coypu/ldmjupyter/
-```
-
-## 3. CKAN Entry Point Configuration
-
-Adjust the CKAN configuration to match your instance URL:
-
-```bash
-ckan config-tool -s app:main $CONFIG "ckan.root_path = /ldm_coypu/ldmservice/{{LANG}}"
-```
-
-## 4. Docker Containers Management
-
-Make sure that you have Docker and docker-compose installed
-Build and start all containers with the following command:
-
-```bash
-docker-compose up -d --build
-```
-
-## 5. Configuration File Update
-
-After all containers are up and running, you need to edit the `who.ini` file. Ensure you replace the path to Docker volumes if it has been changed.
-
-```bash
-sudo nano /var/lib/docker/volumes/docker_ckan_home/_data/src/ckan
-```
-
-Update the following lines as per your configuration:
-
-```ini
-post_login_url = /ldm_coypu/ldmservice/user/logged_in
-post_logout_url = /ldm_coypu/ldmservice/user/logged_out
-```
-
-## 6. Final Step
-
-That's it. You made it :D
