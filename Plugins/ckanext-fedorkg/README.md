@@ -1,3 +1,6 @@
+[![Latest Release](http://img.shields.io/github/release/SDM-TIB/ckanext-fedorkg.svg?logo=github)](https://github.com/SDM-TIB/ckanext-fedorkg/releases)
+[![License: GPL v3](https://img.shields.io/github/license/SDM-TIB/ckanext-fedorkg?color=blue)](LICENSE.md)
+
 [![CKAN](https://img.shields.io/badge/ckan-2.10-orange.svg?style=flat-square)](https://github.com/ckan/ckan/tree/2.10) [![CKAN](https://img.shields.io/badge/ckan-2.9-orange.svg?style=flat-square)](https://github.com/ckan/ckan/tree/2.9)
 
 # FedORKG
@@ -33,6 +36,20 @@ Then add `fedorkg` to the plugins in your `ckan.ini`.
 > [!NOTE]
 > If you have `ckanext-scheming` installed, you have to mention `fedorkg` before the scheming extension in your `ckan.ini`.
 > Otherwise the scheming extension overrides the changes of the FedORKG plugin.
+
+### LLM-based Question Answering
+
+> [!NOTE]
+> This feature is experimental.
+
+Powered by the LLM `o1-mini`, FedORKG is able to answer natural language questions over the federation by relying on the LLM to translate the question into a SPARQL query.
+The file containing the instructions to be included in the prompt has to be located in:
+
+```
+$CKAN_STORAGE_PATH$/fedorkg/prompt.txt
+```
+
+Please, also provide your API token in an environment variable called `OPENAI_API_KEY`.
 
 ## Configuration Options
 
