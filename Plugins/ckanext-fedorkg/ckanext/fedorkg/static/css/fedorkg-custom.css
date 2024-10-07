@@ -63,7 +63,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: -0.75rem;
   border-top: #eee solid 1px;
 }
 
@@ -133,4 +132,9 @@ summary {
   to {
     transform: rotate(360deg);
   }
+}
+
+#timeout {
+  margin-top: 20px;
+  margin-bottom: -10px;
 }
