@@ -9,10 +9,6 @@
 FedORKG uses [DeTrusty](https://github.com/SDM-TIB/DeTrusty/) as federated query engine.
 The visual query editor connecting the frontend and DeTrusty is implemented using the JavaScript library [YASGUI](https://github.com/TriplyDB/yasgui).
 
-> [!IMPORTANT]
-> FedORKG's feature to manage the federation queried by DeTrusty from the admin interface is currently under development and not yet functional.
-> Hence, at this time, the endpoints in the federation are solely managed through DeTrusty's source description file.
-
 ## Installation
 
 As usual for CKAN extensions, you can install `ckanext-fedorkg` as follows:
@@ -26,7 +22,7 @@ pip install -r ./ckanext-fedorkg/requirements.txt
 The path for the source description file of DeTrusty is:
 
 ```
-$CKAN_STORAGE_PATH$/fedorkg/rdfmts.json
+$CKAN_STORAGE_PATH$/fedorkg/rdfmts.ttl
 ```
 
 `$CKAN_STORAGE_PATH$` defaults to `/var/lib/ckan`.
