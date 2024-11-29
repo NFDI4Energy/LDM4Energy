@@ -73,8 +73,8 @@
 }
 
 .footer img {
-  height: calc(2*var(--bs-body-font-size));
-  margin-top: calc(-0.5*var(--bs-body-font-size));
+  height: 2em;
+  margin-top: -0.5em;
 }
 
 .font-bold {
@@ -105,6 +105,12 @@ summary {
 #llm_submit {
   padding: 10px 20px;
   margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+#question {
+  width: 100%;
+  box-sizing: border-box;
 }
 
 #loading {
@@ -137,4 +143,20 @@ summary {
 #timeout {
   margin-top: 20px;
   margin-bottom: -10px;
+}
+
+#details-llm summary {
+  cursor: pointer;
+  list-style: none; /* remove default marker */
+}
+
+#details-llm summary::before {
+  content: '\25BA'; /* unicode for right-pointing triangle */
+  display: inline-block;
+  margin-right: 10px; /* space between marker and text */
+  transition: transform 0.5s ease;
+}
+
+#details-llm[open] summary::before {
+   transform: rotate(90deg); /* rotate the triangle when opening */
 }
