@@ -9,8 +9,7 @@
 }
 
 .homepage .module-stats .card ul li {
-  width: 16% !important;
+  width: 20% !important;
   text-align: center;
   color: var(--bs-blue, #206b82);
 }
-

@@ -3,7 +3,7 @@
 
 <div class="module-stats">
   <div class="card box">
-    <!-- <h3>{{ _('{0} statistics').format(g.site_title) }}</h3> -->
+    <h3>{{ _('{0} statistics').format(g.site_title) }}</h3>
     <ul>
       {% block stats_group %}
       <li>
@@ -37,13 +37,17 @@
         <strong>{{ h.SI_number_span(stats.jupyter_count) }}</strong>
         {{ _('Jupyter notebook') if stats.jupyter_count == 1 else _('Jupyter notebooks') }}
       </li>
+      {% if stats.triples | int >= 0 %}
       <li>
-        <i class="fa fa-sitemap fa-3x"></i><br>
+        <i class="fa fa-project-diagram fa-3x"></i><br>
         <strong>{{ h.SI_number_span(stats.triples) }}</strong>
         {{ _('RDF triple') if stats.triples == 1 else _('RDF triples') }}
       </li>
+      {% endif %}
       {% endblock %}
     </ul>
+    <div style="margin-top: 20px; color: gray; text-align: right">
+      {{ _('Last updated:') ~ ' ' ~ stats.datetime ~ ' ' ~ _('UTC') if stats.datetime != '-1' else _('Statistics not yet collected.')}}
+    </div>
   </div>
 </div>
-
