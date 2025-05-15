@@ -1,10 +1,9 @@
-from ckanext.tibimport.logic2 import DatasetParser
-import requests
-import json
-import xmltodict
-from xml.etree import ElementTree
 import urllib.parse
-import ckan.lib.helpers as h
+from xml.etree import ElementTree
+
+import requests
+from ckanext.tibimport.logic2 import DatasetParser
+
 
 class RADAR_ParserProfile(DatasetParser):
     '''
@@ -117,6 +116,63 @@ class RADAR_ParserProfile(DatasetParser):
             self.get_datasets_list(ds_list, resumption_token['resumptionToken'])
 
         return ds_list
+
+    def _get_page_of_Datasets(self, url):
+
+        obj_tree = None
+
+        # Find page of Datasets
+        try:
+            response = requests.get(url)
+        except requests.exceptions.RequestException as e:
+            self.set_log("error_API", url + " - " + e.__str__())
+
+        if not response.ok:
+            self.set_log("error_api_data", url)
+        else:
+            obj_tree = ElementTree.fromstring(response.content)
+        return  obj_tree
+
+    def get_remote_datasets_paged(self, resumption_token=''):
+        '''
+         Uses the RADAR HARVESTING TOOL to retrieve a list of datasets in a list of dictionaries
+         Returns: a list of datasets or an empty list
+         Notice: the dictionaries contains metadata NOT in CKAN's schema
+        '''
+        self.set_log("infos_searching_ds")
+
+        if not resumption_token:
+            # Find first page of Datasets
+            url = self.radar_ListRecords_url+'&from='+self.radar_from_date+'&until='+\
+                  self.radar_until_date+'&metadataPrefix='+self.radar_metadataPrefix
+
+        else:
+            # Find page from resumption token url
+            url = self.radar_ListRecords_url+'&resumptionToken=' + resumption_token
+
+        # Find page of Datasets
+        xml_tree_data = self._get_page_of_Datasets(url)
+        if xml_tree_data is None:
+            return []
+
+        # get schema data only first time
+        if not self.current_schema_report:
+            self.current_schema_report = self._get_schema_report(xml_tree_data)
+
+        ds_list = self.parse_RADAR_XML_result_to_DICT(xml_tree_data)
+
+        # Update total of Datasets
+        self.total_radar_datasets += len(ds_list)
+
+        # GET RESUMPTION TOKEN FROM xml_tree_data
+        resumption_token = self._get_radar_resumption_token(xml_tree_data)
+
+        # Convert dics to LDM-CKAN dicts
+        dict_list = []
+        for dataset in ds_list:
+            dict_list.append(self.parse_RADAR_RECORD_DICT_to_LDM_CKAN_DICT(dataset))
+
+        return {"ds_list": dict_list, "resumptionToken": resumption_token['resumptionToken']}
 
     def _get_radar_resumption_token(self, xml_tree_data):
         r_token = {'resumptionToken': ''}
@@ -572,11 +628,15 @@ class RADAR_ParserProfile(DatasetParser):
             # first is author
             if pos == 1:
                 ldm_dict['author'] = self._get_radar_value(creator, ['creator', 'creatorName'])
+                ldm_dict['givenName'] = self._get_radar_value(creator, ['creator', 'givenName'])
+                ldm_dict['familyName'] = self._get_radar_value(creator, ['creator', 'familyName'])
                 ldm_dict['orcid'] = orcid
                 pos += 1
             else:
                 # following are extra_authors
                 extra_author = {"extra_author": self._get_radar_value(creator, ['creator', 'creatorName']),
+                                "givenName": self._get_radar_value(creator, ['creator', 'givenName']),
+                                "familyName": self._get_radar_value(creator, ['creator', 'familyName']),
                                 "orcid": orcid}
                 extra_authors.append(extra_author)
         if extra_authors:
@@ -627,6 +687,8 @@ class RADAR_ParserProfile(DatasetParser):
         # In CKAN tags minimum lenght is 2
         if len(tag) < 2:
             tag = ''
+        # In CKAN tag long max = 100
+        tag = tag[:100]
         return tag
 
     def _get_radar_publishers(self, radar_metadata, ldm_dict):
@@ -753,6 +815,7 @@ class RADAR_ParserProfile(DatasetParser):
              "title": "",
         #     "type": "vdataset",
              "url": "",
+             "citation": [],
         #     "version": "",
         #     "publishers": [
         #         {
