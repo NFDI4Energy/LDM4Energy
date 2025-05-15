@@ -16,3 +16,6 @@
 [submodule "Plugins/ckanext-kgcreation"]
 	path = Plugins/ckanext-kgcreation
 	url = https://github.com/SDM-TIB/ckanext-kgcreation
+[submodule "Plugins/ckanext-iam4nfdi"]
+	path = Plugins/ckanext-iam4nfdi
+	url = https://github.com/SDM-TIB/ckanext-iam4nfdi

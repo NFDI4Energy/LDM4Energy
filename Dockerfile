@@ -292,6 +292,11 @@ RUN pip install jupytext
 ADD ./Plugins/ckanext-Code2NB $CKAN_HOME_L/src/ckanext-Code2NB
 RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-Code2NB
 
+# iam4nfdi Plugin:
+# ******************
+ADD ./Plugins/ckanext-iam4nfdi $CKAN_HOME_L/src/ckanext-iam4nfdi
+RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-iam4nfdi
+RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-iam4nfdi/requirements.txt
 
 # Expose port for ckan
 EXPOSE 5000
