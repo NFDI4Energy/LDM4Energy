@@ -3,8 +3,7 @@
 
 <div class="module-stats">
   <div class="card box">
-    <h3>{{ _('{0} statistics').format(g.site_title) }}</h3>
-    <ul>
+    <ul style="margin-top: 10px;">
       {% block stats_group %}
       <li>
         <a href="{{ h.url_for('dataset.search') }}">
@@ -39,14 +38,14 @@
       </li>
       {% if stats.triples | int >= 0 %}
       <li>
-        <i class="fa fa-project-diagram fa-3x"></i><br>
+        <i class="fa {% if h.check_ckan_version(min_version='2.10') %}fa-project-diagram{% else %}fa-sitemap{% endif %} fa-3x"></i><br>
         <strong>{{ h.SI_number_span(stats.triples) }}</strong>
         {{ _('RDF triple') if stats.triples == 1 else _('RDF triples') }}
       </li>
       {% endif %}
       {% endblock %}
     </ul>
-    <div style="margin-top: 20px; color: gray; text-align: right">
+    <div style="color: gray; text-align: right; padding-right: 20px;">
       <span id="last-updated" {% if stats.datetime != '-1' %}data-utc="{{ stats.datetime }}"{% else %}data-utc=""{% endif %}>
         {% if stats.datetime == '-1' %}
           {{ _('Statistics not yet collected.') }}

@@ -10,10 +10,9 @@ from SPARQLWrapper import SPARQLWrapper, JSON
 from apscheduler.jobstores.base import ConflictingIdError
 from apscheduler.jobstores.redis import RedisJobStore
 from apscheduler.schedulers.background import BackgroundScheduler
-from ckan.common import config
 
 log = getLogger(__name__)
-redis_url = config.get('CKAN_REDIS_URL', 'redis://localhost:6379/0')
+redis_url = os.getenv('CKAN_REDIS_URL', 'redis://localhost:6379/0')
 redis_client = redis.from_url(redis_url)
 
 kg_url = os.getenv('CKANEXT__ADVANCEDSTATS__KGURL', None)
@@ -119,7 +118,12 @@ class Scheduler:
             try:
                 scheduler.add_job(update_stats, 'interval', minutes=interval, next_run_time=datetime.utcnow(), id='ckanext.advancedstats:update_stats')
             except ConflictingIdError:
-                pass
+                from datetime import timedelta
+                job = scheduler.get_job('ckanext.advancedstats:update_stats', 'default')
+                old_delta = job.trigger.interval
+                new_delta = timedelta(minutes=interval)
+                if old_delta != new_delta:
+                    scheduler.reschedule_job('ckanext.advancedstats:update_stats', 'default', trigger='interval', minutes=interval)
 
     def __new__(cls, *args, **kwargs):
         if not Scheduler.instance:
