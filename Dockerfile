@@ -37,6 +37,11 @@ ARG CKAN_VER
 
 ARG VER_CKANEXT_DATACOMPARISON="0.6.2"
 ARG VER_CKANEXT_FEDORKG="0.9.1"
+ARG VER_CKANEXT_FALCON="2cb86e0"
+ARG VER_CKANEXT_KGCREATION="11cd45c"
+ARG VER_CKANEXT_JUPYTERNOTEBOOK="6fede3b"
+ARG VER_CKANEXT_CODE2NB="7a217a9"
+ARG VER_CKANEXT_ADVANCEDSTATS="0.4.0"
 
 
 
@@ -172,15 +177,13 @@ RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-pdfview
 
 # Falcon Plugin:
 # ******************
-ADD ./Plugins/ckanext-falcon $CKAN_HOME_L/src/ckanext-falcon
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-falcon
-RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-falcon/requirements.txt
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-falcon@${VER_CKANEXT_FALCON}#egg=ckanext-falcon --src $CKAN_HOME_L/src/ &&\
+    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-falcon/${VER_CKANEXT_FALCON}/requirements.txt
 
 # advancedstats Plugin:
 # ******************
-ADD ./Plugins/ckanext-advancedstats $CKAN_HOME_L/src/ckanext-advancedstats
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-advancedstats
-RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-advancedstats/requirements.txt
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-advancedstats@${VER_CKANEXT_ADVANCEDSTATS}#egg=ckanext-advancedstats --src $CKAN_HOME_L/src/ &&\
+    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-advancedstats/${VER_CKANEXT_ADVANCEDSTATS}/requirements.txt
 
 # datacomparison Plugin:
 # ******************
@@ -224,6 +227,8 @@ RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-officedocs
 ADD ./Plugins/ckanext-LDM_SPARQL $CKAN_HOME_L/src/ckanext-LDM_SPARQL
 RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-LDM_SPARQL
 RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-LDM_SPARQL/requirements.txt
+#RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-kgcreation@${VER_CKANEXT_KGCREATION}#egg=ckanext-kgcreation --src $CKAN_HOME_L/src/ &&\
+#    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-kgcreation/${VER_CKANEXT_KGCREATION}/requirements.txt
 
 # *****************************************************************
 # Add script file for fixing bug if necessary (Consult User Manual)
@@ -240,9 +245,8 @@ ENTRYPOINT ["sh", "/ckan-entrypoint.sh"]
 # Install Jupyternotebooks Plugin requirements
 # ********************************************
 
-ADD ./Plugins/ckanext-jupyternotebook $CKAN_HOME_L/src/ckanext-jupyternotebook
-
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-jupyternotebook
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-jupyternotebook@${VER_CKANEXT_JUPYTERNOTEBOOK}#egg=ckanext-jupyternotebook --src $CKAN_HOME_L/src/ &&\
+    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-jupyternotebook/${VER_CKANEXT_JUPYTERNOTEBOOK}/requirements.txt
 
 # Setup examples
 ADD ./LDM_examples_files/RESOURCES/resources/resources $CKAN_STORAGE_PATH_L/resources
@@ -289,10 +293,8 @@ RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-tibvocparser/requirements.txt
 
 # Code2NB Plugin (R and Py to Notebook Converter)
 # ********************************************
-# Install Jupytext (Required for converting)
-RUN pip install jupytext
-ADD ./Plugins/ckanext-Code2NB $CKAN_HOME_L/src/ckanext-Code2NB
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-Code2NB
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-Code2NB@${VER_CKANEXT_CODE2NB}#egg=ckanext-Code2NB --src $CKAN_HOME_L/src/ &&\
+    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-Code2NB/${VER_CKANEXT_CODE2NB}/requirements.txt
 
 # iam4nfdi Plugin:
 # ******************

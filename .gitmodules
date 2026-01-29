@@ -1,15 +1,3 @@
-[submodule "Plugins/ckanext-falcon"]
-	path = Plugins/ckanext-falcon
-	url = https://github.com/SDM-TIB/ckanext-falcon
-[submodule "Plugins/ckanext-Code2NB"]
-	path = Plugins/ckanext-Code2NB
-	url = https://github.com/SDM-TIB/ckanext-Code2NB
-[submodule "Plugins/ckanext-jupyternotebook"]
-	path = Plugins/ckanext-jupyternotebook
-	url = https://github.com/SDM-TIB/ckanext-jupyternotebook
-[submodule "Plugins/ckanext-kgcreation"]
-	path = Plugins/ckanext-kgcreation
-	url = https://github.com/SDM-TIB/ckanext-kgcreation
 [submodule "Plugins/ckanext-iam4nfdi"]
 	path = Plugins/ckanext-iam4nfdi
 	url = https://github.com/SDM-TIB/ckanext-iam4nfdi
