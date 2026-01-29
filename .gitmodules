@@ -1,3 +1,0 @@
-[submodule "Plugins/ckanext-iam4nfdi"]
-	path = Plugins/ckanext-iam4nfdi
-	url = https://github.com/SDM-TIB/ckanext-iam4nfdi
