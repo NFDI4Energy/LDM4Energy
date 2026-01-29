@@ -42,6 +42,7 @@ ARG VER_CKANEXT_KGCREATION="11cd45c"
 ARG VER_CKANEXT_JUPYTERNOTEBOOK="6fede3b"
 ARG VER_CKANEXT_CODE2NB="7a217a9"
 ARG VER_CKANEXT_ADVANCEDSTATS="0.4.0"
+ARG VER_CKANEXT_IAMNFDI="0.1.0"
 
 
 
@@ -298,9 +299,8 @@ RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-Code2NB@${VER_CKA
 
 # iam4nfdi Plugin:
 # ******************
-ADD ./Plugins/ckanext-iam4nfdi $CKAN_HOME_L/src/ckanext-iam4nfdi
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-iam4nfdi
-RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-iam4nfdi/requirements.txt
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-iam4nfdi@v${VER_CKANEXT_IAM4NFDI}#egg=ckanext-iam4nfdi --src $CKAN_HOME_L/src/ &&\
+    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-iam4nfdi/refs/tags/v${VER_CKANEXT_IAM4NFDI}/requirements.txt
 
 # Expose port for ckan
 EXPOSE 5000
