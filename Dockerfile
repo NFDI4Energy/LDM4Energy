@@ -42,7 +42,7 @@ ARG VER_CKANEXT_FALCON="2cb86e0"
 ARG VER_CKANEXT_KGCREATION="11cd45c"
 ARG VER_CKANEXT_JUPYTERNOTEBOOK="6fede3b"
 ARG VER_CKANEXT_CODE2NB="7a217a9"
-ARG VER_CKANEXT_IAMNFDI="0.1.0"
+ARG VER_CKANEXT_IAM4NFDI="0.2.0"
 
 #Install CKAN into a Python virtual environment
 #**********************************************
