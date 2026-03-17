@@ -149,6 +149,7 @@ ARG VER_CKANEXT_KGCREATION="11cd45c"
 ARG VER_CKANEXT_JUPYTERNOTEBOOK="5794bed"
 ARG VER_CKANEXT_CODE2NB="7a217a9"
 ARG VER_CKANEXT_IAM4NFDI="0.2.0"
+ARG VER_CKANEXT_SEMANTICTAGS="fe9f811"
 
 # TEXTVIEW
 # ********
@@ -282,4 +283,10 @@ RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-Code2NB@${VER_CKA
 # ******************
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-iam4nfdi@v${VER_CKANEXT_IAM4NFDI}#egg=ckanext-iam4nfdi --src $CKAN_HOME_L/src/ &&\
     ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-iam4nfdi/refs/tags/v${VER_CKANEXT_IAM4NFDI}/requirements.txt
+
+# semantictags Plugin:
+# ******************
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-semantictags@${VER_CKANEXT_SEMANTICTAGS}#egg=ckanext-semantictags --src $CKAN_HOME_L/src/ &&\
+    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-semantictags/${VER_CKANEXT_SEMANTICTAGS}/requirements.txt
+
 
