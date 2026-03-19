@@ -176,13 +176,12 @@ RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-tib_matomo
 COPY ./Plugins/ckanext-TIBtheme $CKAN_HOME_L/src/ckanext-TIBtheme
 RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-TIBtheme
 
-# DCAT
+# TIB dcat
 # ****
-# Note: ckanext-dcat from: https://github.com/ckan/ckanext-dcat.git
-COPY ./Plugins/ckanext-dcat $CKAN_HOME_L/src/ckanext-dcat
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-dcat
-RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-dcat/requirements.txt
-RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-dcat/dev-requirements.txt
+COPY ./Plugins/ckanext-TIBdcat $CKAN_HOME_L/src/ckanext-TIBdcat
+COPY ./rdf_metadata $CKAN_STORAGE_PATH_L/rdf_metadata
+RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-TIBdcat
+RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-TIBdcat/requirements.txt
 
 # PDF viewer Plugin:
 # ******************
@@ -215,12 +214,6 @@ RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-dwgviewer/requirements.txt
 COPY ./fedorkg $CKAN_STORAGE_PATH_L/fedorkg
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-fedorkg@v${VER_CKANEXT_FEDORKG}#egg=ckanext-fedorkg --src $CKAN_HOME_L/src/ &&\
     ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-fedorkg/refs/tags/v${VER_CKANEXT_FEDORKG}/requirements.txt
-
-# Showcase Plugin:
-# ******************
-COPY ./Plugins/ckanext-showcase $CKAN_HOME_L/src/ckanext-showcase
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-showcase
-RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-showcase/requirements.txt
 
 # LDMoAuth Plugin:
 # ******************
@@ -273,6 +266,11 @@ RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-doi/requirements.txt
 COPY ./Plugins/ckanext-tibvocparser $CKAN_HOME_L/src/ckanext-tibvocparser
 RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-tibvocparser
 RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-tibvocparser/requirements.txt
+
+# RDF Graph Visualisation Plugin:
+# ********************
+COPY ./Plugins/ckanext-graphviewer $CKAN_HOME_L/src/ckanext-graphviewer
+RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-graphviewer
 
 # Code2NB Plugin (R and Py to Notebook Converter)
 # ********************************************
