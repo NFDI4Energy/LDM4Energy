@@ -142,7 +142,7 @@ FROM base AS final
 ARG CKAN_HOME_L
 
 ARG VER_CKANEXT_DATACOMPARISON="0.6.2"
-ARG VER_CKANEXT_FEDORKG="0.10.0"
+ARG VER_CKANEXT_FEDORKG="0.10.1"
 ARG VER_CKANEXT_ADVANCEDSTATS="0.7.0"
 ARG VER_CKANEXT_FALCON="2cb86e0"
 ARG VER_CKANEXT_KGCREATION="4ae50fa"
@@ -150,16 +150,14 @@ ARG VER_CKANEXT_JUPYTERNOTEBOOK="628a18e"
 ARG VER_CKANEXT_CODE2NB="7a217a9"
 ARG VER_CKANEXT_IAM4NFDI="0.2.0"
 ARG VER_CKANEXT_SEMANTICTAGS="fe9f811"
+ARG VER_CKANEXT_DOWNLOADALL="0.3.0"
+ARG VER_CKANEXT_PDFVIEW="0.0.7"
+ARG VER_CKANEXT_OFFICEDOCS="1.1.1"
 
 # TEXTVIEW
 # ********
 # Patch for message in case of big files error
 COPY ./Plugins/ckanext-textview/text_view_patched.js $CKAN_HOME_L/src/ckan/ckanext/textview/theme/public/text_view.js
-
-# VIDEOVIEWER
-# ***********
-COPY ./Plugins/ckanext-videoviewer $CKAN_HOME_L/src/ckanext-videoviewer
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-videoviewer
 
 # CADVIEWER
 # ***********
@@ -185,8 +183,7 @@ RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-TIBdcat/requirements.txt
 
 # PDF viewer Plugin:
 # ******************
-COPY ./Plugins/ckanext-pdfview $CKAN_HOME_L/src/ckanext-pdfview
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-pdfview
+RUN ckan-pip install -e git+https://github.com/ckan/ckanext-pdfview@${VER_CKANEXT_PDFVIEW}#egg=ckanext-pdfview --src $CKAN_HOME_L/src/
 
 # Falcon Plugin:
 # ******************
@@ -203,17 +200,16 @@ RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-advancedstats@v${
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-datacomparison@v${VER_CKANEXT_DATACOMPARISON}#egg=ckanext-datacomparison --src $CKAN_HOME_L/src/ &&\
     ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-datacomparison/refs/tags/v${VER_CKANEXT_DATACOMPARISON}/requirements.txt
 
-# Dwgviewer Plugin:
-# ******************
-COPY ./Plugins/ckanext-dwgviewer $CKAN_HOME_L/src/ckanext-dwgviewer
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-dwgviewer
-RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-dwgviewer/requirements.txt
-
 # FedORKG Plugin:
 # ******************
 COPY ./fedorkg $CKAN_STORAGE_PATH_L/fedorkg
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-fedorkg@v${VER_CKANEXT_FEDORKG}#egg=ckanext-fedorkg --src $CKAN_HOME_L/src/ &&\
     ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-fedorkg/refs/tags/v${VER_CKANEXT_FEDORKG}/requirements.txt
+
+# downloadall Plugin:
+# ******************
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-downloadall@v${VER_CKANEXT_DOWNLOADALL}#egg=ckanext-downloadall --src $CKAN_HOME_L/src/ &&\
+    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-downloadall/refs/tags/v${VER_CKANEXT_DOWNLOADALL}/requirements.txt
 
 # LDMoAuth Plugin:
 # ******************
@@ -223,8 +219,7 @@ RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-LDMoauth2/requirements.txt
 
 # MS and OpenOffice docs viewer
 # ***************************** 
-COPY ./Plugins/ckanext-officedocs $CKAN_HOME_L/src/ckanext-officedocs
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-officedocs
+RUN ckan-pip install -e git+https://github.com/jqnatividad/ckanext-officedocs@v${VER_CKANEXT_OFFICEDOCS}#egg=ckanext-officedocs --src $CKAN_HOME_L/src/
 
 # KG Creation Plugin:
 # ******************
