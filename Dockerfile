@@ -76,18 +76,14 @@ RUN ckan-pip install --no-cache-dir --upgrade -r $CKAN_HOME_L/src/ckan/TIB-dev-r
 # Reactivate your virtualenv to ensure taking changes
 RUN . /usr/lib/ckan/default/bin/activate
 
-# Replace distribution ckan-entrypoint.sh with a custom one.
-COPY ./ckan-entrypoint.sh /ckan-entrypoint.sh
-
 # Create a directory to contain the site's config files and set access permission to them.
 # Also we give current user permission to access and execute files and folders
 RUN mkdir -p /etc/ckan &&\
     mkdir -p $CKAN_CONFIG_L &&\
     mkdir -p $CKAN_STORAGE_PATH_L &&\
     mkdir -p $CKAN_STORAGE_PATH_L/resources
-	
-RUN chmod +x /ckan-entrypoint.sh &&\
-    chown -R `whoami` $CKAN_HOME_L $CKAN_CONFIG_L &&\ 
+
+RUN chown -R `whoami` $CKAN_HOME_L $CKAN_CONFIG_L &&\
     chown -R `whoami` /etc/ckan &&\
     chown -R `whoami` $CKAN_STORAGE_PATH_L &&\
     chown -R `whoami` $CKAN_STORAGE_PATH_L/resources
@@ -109,9 +105,6 @@ COPY ./reload_database.sh /reload_database.sh
 
 # Add script file for cleaning the Databases (Consult User Manual)
 COPY ./clean_database.sh /clean_database.sh
-
-# Define entry point file
-ENTRYPOINT ["sh", "/ckan-entrypoint.sh"]
 # ******************************************************************
 
 # Setup examples
@@ -133,9 +126,6 @@ RUN mkdir -p /var/log/ckan && \
 # Expose port for ckan
 EXPOSE 5000
 
-# Run command for running CKAN 
-CMD ["ckan","-c","/etc/ckan/default/ckan.ini", "run", "--host", "0.0.0.0"]
-
 # Stage 2: Install plugins
 FROM base AS final
 
@@ -154,7 +144,7 @@ ARG VER_CKANEXT_DOWNLOADALL="0.3.0"
 ARG VER_CKANEXT_PDFVIEW="0.0.7"
 ARG VER_CKANEXT_OFFICEDOCS="1.1.1"
 ARG VER_CKANEXT_SCHEMING="release-3.0.0"
-ARG VER_CKANEXT_LDMSCHEMA="2.0.0-n4e"
+ARG VER_CKANEXT_LDMSCHEMA="2.0.1-n4e"
 
 # TEXTVIEW
 # ********
@@ -284,4 +274,13 @@ RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-iam4nfdi@v${VER_C
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-semantictags@${VER_CKANEXT_SEMANTICTAGS}#egg=ckanext-semantictags --src $CKAN_HOME_L/src/ &&\
     ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-semantictags/${VER_CKANEXT_SEMANTICTAGS}/requirements.txt
 
+# Replace distribution ckan-entrypoint.sh with a custom one.
+COPY ./ckan-entrypoint.sh /ckan-entrypoint.sh
+RUN chmod +x /ckan-entrypoint.sh
+
+# Define entry point file
+ENTRYPOINT ["sh", "/ckan-entrypoint.sh"]
+
+# Run command for running CKAN
+CMD ["ckan","-c","/etc/ckan/default/ckan.ini", "run", "--host", "0.0.0.0"]
 
