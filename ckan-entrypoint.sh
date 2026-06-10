@@ -92,7 +92,7 @@ write_config () {
 
   echo "CONFIG scheming vars"
   ckan config-tool -s app:main $CONFIG \
-    "scheming.dataset_schemas = ckanext.ldm_schema:schemas/ckan_dataset.yaml ckanext.ldm_schema:schemas/ckan_vdataset.yaml ckanext.ldm_schema:schemas/service.yaml" \
+    "scheming.dataset_schemas = ckanext.ldm_schema:schemas/ckan_dataset.yaml ckanext.ldm_schema:schemas/ckan_vdataset.yaml ckanext.ldm_schema:schemas/service.yaml ckanext.gitimport:ckan_github.yaml" \
     "scheming.presets = ckanext.scheming:presets.json ckanext.ldm_schema:presets/presets.json"
   echo "CONFIG scheming vars DONE"
 
@@ -112,6 +112,10 @@ write_config () {
     "ckan.extra_resource_fields = auto_update"
   echo "CONFIG AutoUpdate Resources plugin DONE"
 
+  echo "CONFIG GitImport plugin"
+  ckan config-tool -s app:main $CONFIG \
+    "ckanext.gitimport.add_header_link = false"
+  echo "CONFIG GitImport plugin DONE"
 
   echo "CONFIG TIBtheme plugin"
   ckan config-tool -s app:main $CONFIG \
