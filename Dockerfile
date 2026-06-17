@@ -135,7 +135,7 @@ ARG VER_CKANEXT_DATACOMPARISON="0.6.2"
 ARG VER_CKANEXT_FEDORKG="0.10.1"
 ARG VER_CKANEXT_ADVANCEDSTATS="0.7.0"
 ARG VER_CKANEXT_FALCON="2cb86e0"
-ARG VER_CKANEXT_KGCREATION="f15b8da"
+ARG VER_CKANEXT_KGCREATION="861cb3c"
 ARG VER_CKANEXT_JUPYTERNOTEBOOK="628a18e"
 ARG VER_CKANEXT_CODE2NB="7a217a9"
 ARG VER_CKANEXT_IAM4NFDI="0.2.0"
@@ -166,13 +166,6 @@ RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-tib_matomo
 COPY ./Plugins/ckanext-TIBtheme $CKAN_HOME_L/src/ckanext-TIBtheme
 RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-TIBtheme
 
-# TIB dcat
-# ****
-COPY ./Plugins/ckanext-TIBdcat $CKAN_HOME_L/src/ckanext-TIBdcat
-COPY ./rdf_metadata $CKAN_STORAGE_PATH_L/rdf_metadata
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-TIBdcat
-RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-TIBdcat/requirements.txt
-
 # PDF viewer Plugin:
 # ******************
 RUN ckan-pip install -e git+https://github.com/ckan/ckanext-pdfview@${VER_CKANEXT_PDFVIEW}#egg=ckanext-pdfview --src $CKAN_HOME_L/src/
@@ -202,12 +195,6 @@ RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-fedorkg@v${VER_CK
 # ******************
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-downloadall@v${VER_CKANEXT_DOWNLOADALL}#egg=ckanext-downloadall --src $CKAN_HOME_L/src/ &&\
     ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-downloadall/refs/tags/v${VER_CKANEXT_DOWNLOADALL}/requirements.txt
-
-# LDMoAuth Plugin:
-# ******************
-COPY ./Plugins/ckanext-LDMoauth2 $CKAN_HOME_L/src/ckanext-LDMoauth2
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-LDMoauth2
-RUN ckan-pip install -r $CKAN_HOME_L/src/ckanext-LDMoauth2/requirements.txt
 
 # MS and OpenOffice docs viewer
 # ***************************** 
