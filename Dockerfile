@@ -95,10 +95,6 @@ RUN ln -s /usr/lib/ckan/default/src/ckan/ckan/config/who.ini $CKAN_CONFIG_L/who.
 
 # Note: config file ($CKAN_CONFIG_L/ckan.ini) is generated in ./ckan-entrypoint.sh
 
-# Replace fixed files solving User images uploads bug
-COPY ./user_img_bug/create.py $CKAN_HOME_L/src/ckan/ckan/logic/action/create.py
-COPY ./user_img_bug/update.py $CKAN_HOME_L/src/ckan/ckan/logic/action/update.py
-
 # *****************************************************************
 # Add script file for fixing bug if necessary (Consult User Manual)
 COPY ./reload_database.sh /reload_database.sh
@@ -135,7 +131,7 @@ ARG VER_CKANEXT_DATACOMPARISON="0.6.2"
 ARG VER_CKANEXT_FEDORKG="0.10.1"
 ARG VER_CKANEXT_ADVANCEDSTATS="0.7.0"
 ARG VER_CKANEXT_FALCON="2cb86e0"
-ARG VER_CKANEXT_KGCREATION="861cb3c"
+ARG VER_CKANEXT_KGCREATION="21d13c6"
 ARG VER_CKANEXT_JUPYTERNOTEBOOK="628a18e"
 ARG VER_CKANEXT_CODE2NB="7a217a9"
 ARG VER_CKANEXT_IAM4NFDI="0.2.0"
@@ -145,12 +141,7 @@ ARG VER_CKANEXT_PDFVIEW="0.0.7"
 ARG VER_CKANEXT_OFFICEDOCS="1.1.1"
 ARG VER_CKANEXT_SCHEMING="release-3.0.0"
 ARG VER_CKANEXT_LDMSCHEMA="2.0.1-n4e"
-ARG VER_CKANEXT_CITATION="bb1e175"
-
-# TEXTVIEW
-# ********
-# Patch for message in case of big files error
-COPY ./Plugins/ckanext-textview/text_view_patched.js $CKAN_HOME_L/src/ckan/ckanext/textview/theme/public/text_view.js
+ARG VER_CKANEXT_CITATION="2387fca"
 
 # CADVIEWER
 # ***********
@@ -203,6 +194,7 @@ RUN ckan-pip install -e git+https://github.com/jqnatividad/ckanext-officedocs@v$
 
 # KG Creation Plugin:
 # ******************
+COPY ./rdf_metadata $CKAN_STORAGE_PATH_L/rdf_metadata
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-kgcreation@${VER_CKANEXT_KGCREATION}#egg=ckanext-kgcreation --src $CKAN_HOME_L/src/ &&\
     ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-kgcreation/${VER_CKANEXT_KGCREATION}/requirements.txt
 
@@ -256,6 +248,20 @@ RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-iam4nfdi@v${VER_C
 # ******************
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-semantictags@${VER_CKANEXT_SEMANTICTAGS}#egg=ckanext-semantictags --src $CKAN_HOME_L/src/ &&\
     ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-semantictags/${VER_CKANEXT_SEMANTICTAGS}/requirements.txt
+
+# Apply any patches
+COPY patches ${CKAN_HOME_L}/patches
+RUN . /usr/lib/ckan/default/bin/activate && \
+    for d in $CKAN_HOME_L/patches/*; do \
+      if [ -d $d ]; then \
+        for f in $d/*.patch; do \
+          if [ -f $f ]; then \
+            cd $(python -c "import ${d##*/}; import os; print(os.path.dirname(os.path.dirname(${d##*/}.__file__)))") && \
+            patch -p1 < $f ; \
+          fi ; \
+        done ; \
+      fi ; \
+    done
 
 # Replace distribution ckan-entrypoint.sh with a custom one.
 COPY ./ckan-entrypoint.sh /ckan-entrypoint.sh
