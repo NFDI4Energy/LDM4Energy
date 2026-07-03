@@ -29604,13 +29604,13 @@
         rdf:type,
         rdfs:label,
         owl:sameAS ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 skos:Concept a rdfs:Class ;
     semsd:hasProperty dcterms:title,
         rdf:type,
         owl:sameAs ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://www.w3.org/2006/vcard/ns#Organization> a rdfs:Class ;
     semsd:hasProperty dcterms:title,
@@ -29618,7 +29618,7 @@ skos:Concept a rdfs:Class ;
         rdf:type,
         rdfs:label,
         <http://www.w3.org/2006/vcard/ns#fn> ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcat:DataService a rdfs:Class ;
     semsd:hasProperty dcterms:creator,
@@ -29638,7 +29638,7 @@ dcat:DataService a rdfs:Class ;
         dcat:landingPage,
         dcat:theme,
         <http://www.w3.org/ns/mls#realizes> ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcat:Dataset a rdfs:Class ;
     semsd:hasProperty dcterms:accessRights,
@@ -29665,7 +29665,7 @@ dcat:Dataset a rdfs:Class ;
         dcat:theme,
         <http://www.w3.org/ns/mls#realizes>,
         foaf:page ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcat:Distribution a rdfs:Class ;
     semsd:hasProperty dcterms:description,
@@ -29679,19 +29679,19 @@ dcat:Distribution a rdfs:Class ;
         dcat:byteSize,
         dcat:downloadURL,
         dcat:mediaType ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://www.w3.org/ns/mls#Task> a rdfs:Class ;
     semsd:hasProperty rdf:type,
         rdfs:label ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://www.w3.org/ns/r2rml#TriplesMap> a rdfs:Class ;
     semsd:hasProperty <http://semweb.mmlab.be/ns/rml#logicalSource>,
         rdf:type,
         <http://www.w3.org/ns/r2rml#predicateObjectMap>,
         <http://www.w3.org/ns/r2rml#subjectMap> ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://orkg.org/orkg/predicate/AFFECTS> a rdf:Property ;
     semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ;
@@ -35800,74 +35800,74 @@ dcat:Distribution a rdfs:Class ;
             semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ] .
 
 dcterms:accessRights a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcterms:format a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcterms:license a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://purl.org/spar/pro/authorOf> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ;
+    semsd:hasSource <http://ldm_kg:8890/sparql> ;
     semsd:propertyRange [ a semsd:PropertyRange ;
             rdfs:domain <http://purl.org/spar/pro/Author> ;
             rdfs:range dcat:DataService ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ],
+            semsd:hasSource <http://ldm_kg:8890/sparql> ],
         [ a semsd:PropertyRange ;
             rdfs:domain <http://purl.org/spar/pro/Author> ;
             rdfs:range dcat:Dataset ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ] .
+            semsd:hasSource <http://ldm_kg:8890/sparql> ] .
 
 <http://purl.org/spar/pro/owner> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ;
+    semsd:hasSource <http://ldm_kg:8890/sparql> ;
     semsd:propertyRange [ a semsd:PropertyRange ;
             rdfs:domain <http://www.w3.org/2006/vcard/ns#Organization> ;
             rdfs:range dcat:DataService ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ],
+            semsd:hasSource <http://ldm_kg:8890/sparql> ],
         [ a semsd:PropertyRange ;
             rdfs:domain <http://www.w3.org/2006/vcard/ns#Organization> ;
             rdfs:range dcat:Dataset ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ] .
+            semsd:hasSource <http://ldm_kg:8890/sparql> ] .
 
 <http://schema.org/citation> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://semweb.mmlab.be/ns/rml#logicalSource> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 owl:sameAS a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 owl:sameAs a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 owl:versionInfo a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://www.w3.org/2006/vcard/ns#hasEmail> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcat:accessURL a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcat:byteSize a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcat:downloadURL a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcat:mediaType a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://www.w3.org/ns/r2rml#predicateObjectMap> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://www.w3.org/ns/r2rml#subjectMap> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 foaf:page a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://orkg.org/orkg/predicate/CAUSES> a rdf:Property ;
     semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ;
@@ -80487,88 +80487,88 @@ foaf:page a rdf:Property ;
     semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> .
 
 dcterms:creator a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ;
+    semsd:hasSource <http://ldm_kg:8890/sparql> ;
     semsd:propertyRange [ a semsd:PropertyRange ;
             rdfs:domain dcat:Dataset ;
             rdfs:range <http://purl.org/spar/pro/Author> ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ],
+            semsd:hasSource <http://ldm_kg:8890/sparql> ],
         [ a semsd:PropertyRange ;
             rdfs:domain dcat:DataService ;
             rdfs:range <http://purl.org/spar/pro/Author> ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ] .
+            semsd:hasSource <http://ldm_kg:8890/sparql> ] .
 
 dcterms:identifier a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcterms:language a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcterms:publisher a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ;
+    semsd:hasSource <http://ldm_kg:8890/sparql> ;
     semsd:propertyRange [ a semsd:PropertyRange ;
             rdfs:domain dcat:Dataset ;
             rdfs:range <http://www.w3.org/2006/vcard/ns#Organization> ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ],
+            semsd:hasSource <http://ldm_kg:8890/sparql> ],
         [ a semsd:PropertyRange ;
             rdfs:domain dcat:DataService ;
             rdfs:range <http://www.w3.org/2006/vcard/ns#Organization> ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ] .
+            semsd:hasSource <http://ldm_kg:8890/sparql> ] .
 
 <http://purl.org/spar/datacite/isDescribedBy> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://purl.org/spar/datacite/usesIdentifierScheme> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcat:contactPoint a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ;
+    semsd:hasSource <http://ldm_kg:8890/sparql> ;
     semsd:propertyRange [ a semsd:PropertyRange ;
             rdfs:domain dcat:Dataset ;
             rdfs:range <http://www.w3.org/2006/vcard/ns#Organization> ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ],
+            semsd:hasSource <http://ldm_kg:8890/sparql> ],
         [ a semsd:PropertyRange ;
             rdfs:domain dcat:DataService ;
             rdfs:range <http://www.w3.org/2006/vcard/ns#Organization> ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ] .
+            semsd:hasSource <http://ldm_kg:8890/sparql> ] .
 
 dcat:distribution a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ;
+    semsd:hasSource <http://ldm_kg:8890/sparql> ;
     semsd:propertyRange [ a semsd:PropertyRange ;
             rdfs:domain dcat:DataService ;
             rdfs:range dcat:Distribution ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ],
+            semsd:hasSource <http://ldm_kg:8890/sparql> ],
         [ a semsd:PropertyRange ;
             rdfs:domain dcat:Dataset ;
             rdfs:range dcat:Distribution ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ] .
+            semsd:hasSource <http://ldm_kg:8890/sparql> ] .
 
 dcat:keyword a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ;
+    semsd:hasSource <http://ldm_kg:8890/sparql> ;
     semsd:propertyRange [ a semsd:PropertyRange ;
             rdfs:domain dcat:DataService ;
             rdfs:range skos:Concept ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ],
+            semsd:hasSource <http://ldm_kg:8890/sparql> ],
         [ a semsd:PropertyRange ;
             rdfs:domain dcat:Dataset ;
             rdfs:range skos:Concept ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ] .
+            semsd:hasSource <http://ldm_kg:8890/sparql> ] .
 
 dcat:landingPage a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcat:theme a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://www.w3.org/ns/mls#realizes> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ;
+    semsd:hasSource <http://ldm_kg:8890/sparql> ;
     semsd:propertyRange [ a semsd:PropertyRange ;
             rdfs:domain dcat:Dataset ;
             rdfs:range <http://www.w3.org/ns/mls#Task> ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ],
+            semsd:hasSource <http://ldm_kg:8890/sparql> ],
         [ a semsd:PropertyRange ;
             rdfs:domain dcat:DataService ;
             rdfs:range <http://www.w3.org/ns/mls#Task> ;
-            semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> ] .
+            semsd:hasSource <http://ldm_kg:8890/sparql> ] .
 
 <http://orkg.org/orkg/predicate/COMPARED_WITH> a rdf:Property ;
     semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ;
@@ -100289,16 +100289,16 @@ dcat:theme a rdf:Property ;
     semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> .
 
 dcterms:description a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcterms:issued a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 dcterms:modified a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://www.w3.org/2006/vcard/ns#fn> a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://orkg.org/orkg/predicate/DATA> a rdf:Property ;
     semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ;
@@ -114104,7 +114104,7 @@ dcterms:modified a rdf:Property ;
             semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ] .
 
 dcterms:title a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql> .
+    semsd:hasSource <http://ldm_kg:8890/sparql> .
 
 <http://orkg.org/orkg/predicate/P105061> a rdf:Property ;
     semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ;
@@ -130113,8 +130113,8 @@ dcterms:title a rdf:Property ;
             rdfs:range <http://orkg.org/orkg/class/Resource> ;
             semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ] .
 
-<https://labs.tib.eu/sdm/ldm_kg/sparql> a semsd:DataSource ;
-    semsd:hasURL "https://labs.tib.eu/sdm/ldm_kg/sparql"^^xsd:anyURI .
+<http://ldm_kg:8890/sparql> a semsd:DataSource ;
+    semsd:hasURL "http://ldm_kg:8890/sparql"^^xsd:anyURI .
 
 <http://orkg.org/orkg/predicate/HAS_VALUE> a rdf:Property ;
     semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ;
@@ -134280,11 +134280,11 @@ dcterms:title a rdf:Property ;
             semsd:hasSource <https://labs.tib.eu/sdm/orkg/sparql> ] .
 
 rdfs:label a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql>,
+    semsd:hasSource <http://ldm_kg:8890/sparql>,
         <https://labs.tib.eu/sdm/orkg/sparql> .
 
 rdf:type a rdf:Property ;
-    semsd:hasSource <https://labs.tib.eu/sdm/ldm_kg/sparql>,
+    semsd:hasSource <http://ldm_kg:8890/sparql>,
         <https://labs.tib.eu/sdm/orkg/sparql> .
 
 <https://labs.tib.eu/sdm/orkg/sparql> a semsd:DataSource ;
