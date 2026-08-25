@@ -127,11 +127,11 @@ FROM base AS final
 
 ARG CKAN_HOME_L
 
-ARG VER_CKANEXT_DATACOMPARISON="0.7.0"
+ARG VER_CKANEXT_DATACOMPARISON="0.8.0"
 ARG VER_CKANEXT_FEDORKG="0.11.0"
 ARG VER_CKANEXT_ADVANCEDSTATS="0.8.0"
 ARG VER_CKANEXT_FALCON="2cb86e0"
-ARG VER_CKANEXT_KGCREATION="21d13c6"
+ARG VER_CKANEXT_KGCREATION="4da790c"
 ARG VER_CKANEXT_JUPYTERNOTEBOOK="628a18e"
 ARG VER_CKANEXT_CODE2NB="7a217a9"
 ARG VER_CKANEXT_IAM4NFDI="0.2.0"
@@ -144,8 +144,10 @@ ARG VER_CKANEXT_LDMSCHEMA="2.1.1-n4e"
 ARG VER_CKANEXT_CITATION="2387fca"
 ARG VER_CKANEXT_DOI="6fda79a"
 ARG VER_CKANEXT_CADVIEWER="82fd9ad"
-ARG VER_CKANEXT_GRAPHVIEWER="821ae1e"
+ARG VER_CKANEXT_GRAPHVIEWER="c1f483b"
 ARG VER_CKANEXT_THEMELDMTIB="2.0.0-n4e"
+ARG VER_CKANEXT_EMAILNOTIFY="0.1.0"
+ARG VER_CKANEXT_TIBIMPORT="5aa8adf"
 
 # CADVIEWER
 # ***********
@@ -213,13 +215,14 @@ RUN cp $CKAN_HOME_L/src/ckanext-ldm4energy-schema/ckanext/ldm_schema/supervisor-
 
 # TIBimport Plugin:
 # *****************
-COPY ./Plugins/ckanext-TIBimport $CKAN_HOME_L/src/ckanext-TIBimport
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-TIBimport
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-TIBimport@${VER_CKANEXT_TIBIMPORT}#egg=ckanext-tibimport --src $CKAN_HOME_L/src/ &&\
+    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-TIBimport/${VER_CKANEXT_TIBIMPORT}/requirements.txt
 
-# ckanext-TIBnotify Plugin:
-# *****************
-COPY ./Plugins/ckanext-TIBnotify $CKAN_HOME_L/src/ckanext-TIBnotify
-RUN ckan-pip install -e $CKAN_HOME_L/src/ckanext-TIBnotify
+
+# ckanext-email_notify Plugin:
+# ****************************
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-email_notify@v${VER_CKANEXT_EMAILNOTIFY}#egg=ckanext-email_notify --src $CKAN_HOME_L/src/ &&\
+    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-email_notify/refs/tags/v${VER_CKANEXT_EMAILNOTIFY}/requirements.txt
 
 # DOI Plugin:
 # ***********

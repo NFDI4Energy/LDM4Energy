@@ -62,7 +62,7 @@ write_config () {
     "smtp.server = postfix" \
     "ckan.views.default_views = image_view text_view video_view officedocs_view pdf_view tib_cadviewer" \
     "smtp.mail_from = admin@datahub.com" \
-    "ckan.plugins = ldm_schema downloadall graph_viewer semantictags iam4nfdi fedorkg advancedstats stats text_view image_view datacomparison_view datacomparison_explorer_view resource_proxy officedocs_view webpage_view video_view TIBtheme pdf_view scheming_datasets tibimport jupyternotebook doi citation scheming_tibupdateresources cadviewer kgcreation falcon tib_matomo tibnotify Code2NB" \
+    "ckan.plugins = ldm_schema downloadall graph_viewer semantictags iam4nfdi fedorkg advancedstats stats text_view image_view datacomparison_view datacomparison_explorer_view resource_proxy officedocs_view webpage_view video_view TIBtheme pdf_view scheming_datasets tibimport jupyternotebook doi citation scheming_tibupdateresources cadviewer kgcreation falcon tib_matomo email_notify Code2NB" \
     "ckan.datapusher.formats = csv xls xlsx tsv application/csv application/vnd.ms-excel application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" \
     "ckan.max_resource_size = CKAN_MAX_RESOURCE_SIZE" \
     "ckan.site_title = LDM" \
@@ -118,11 +118,6 @@ write_config () {
     "ckan.extra_resource_fields = auto_update"
   echo "CONFIG AutoUpdate Resources plugin DONE"
 
-  echo "CONFIG GitImport plugin"
-  ckan config-tool -s app:main $CONFIG \
-    "ckanext.gitimport.add_header_link = false"
-  echo "CONFIG GitImport plugin DONE"
-
   echo "CONFIG TIBtheme plugin"
   ckan config-tool -s app:main $CONFIG \
 	"tibtheme.legal_notices_enabled = true" \
@@ -134,6 +129,18 @@ write_config () {
 	"tibtheme.imprint_enabled = true" \
 	"tibtheme.accessibility_statement_enabled = true"
   echo "CONFIG TIBtheme plugin DONE"
+
+  echo "CONFIG email_notify plugin"
+  ckan config-tool -s app:main $CONFIG \
+    "email_notify.recipients = your.admin@domain.tld" \
+    "email_notify.sender_name = LDM Notifcation" \
+    "email_notify.sender_email = ldm_notify@domain.tld" \
+    "email_notify.new_users_notify_enabled = true" \
+    "email_notify.users_without_org_notify_enabled = true" \
+    "email_notify.users_without_org_notify_recurrence = 0 0 * * *" \
+    "email_notify.new_users_deltatime = 15" \
+    "email_notify.api_key = changethistoken"
+  echo "CONFIG email_notify plugin DONE"
 
   echo "CONFIG GERMAN TRANSLATIONS"
   ckan config-tool -s app:main $CONFIG \
@@ -199,7 +206,8 @@ fi
 #  . /usr/lib/ckan/default/bin/activate
 #  supervisord
 #  supervisorctl restart ckan-worker:*
-#  service cron start
+  echo "STARTING cron"
+  service cron start
 
 # Get or create CKAN_SQLALCHEMY_URL
 if [ -z "$CKAN_SQLALCHEMY_URL" ]; then
