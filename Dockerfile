@@ -132,7 +132,7 @@ ARG VER_CKANEXT_DATACOMPARISON="0.8.0"
 ARG VER_CKANEXT_FEDORKG="0.11.0"
 ARG VER_CKANEXT_ADVANCEDSTATS="0.8.0"
 ARG VER_CKANEXT_FALCON="2cb86e0"
-ARG VER_CKANEXT_KGCREATION="da4b06c"
+ARG VER_CKANEXT_KGCREATION="78e3319"
 ARG VER_CKANEXT_JUPYTERNOTEBOOK="628a18e"
 ARG VER_CKANEXT_CODE2NB="7a217a9"
 ARG VER_CKANEXT_IAM4NFDI="0.2.0"
@@ -145,7 +145,7 @@ ARG VER_CKANEXT_LDMSCHEMA="2.1.1-n4e"
 ARG VER_CKANEXT_CITATION="2387fca"
 ARG VER_CKANEXT_DOI="6fda79a"
 ARG VER_CKANEXT_CADVIEWER="82fd9ad"
-ARG VER_CKANEXT_GRAPHVIEWER="7eec270"
+ARG VER_CKANEXT_GRAPHVIEWER="aa4eec6"
 ARG VER_CKANEXT_THEMELDMTIB="2.1.0-n4e"
 ARG VER_CKANEXT_EMAILNOTIFY="0.1.0"
 ARG VER_CKANEXT_TIBIMPORT="5aa8adf"
@@ -204,8 +204,7 @@ RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-kgcreation@${VER_
 
 # Install Jupyternotebooks Plugin requirements
 # ********************************************
-RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-jupyternotebook@${VER_CKANEXT_JUPYTERNOTEBOOK}#egg=ckanext-jupyternotebook --src $CKAN_HOME_L/src/ &&\
-    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-jupyternotebook/${VER_CKANEXT_JUPYTERNOTEBOOK}/requirements.txt
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-jupyternotebook@${VER_CKANEXT_JUPYTERNOTEBOOK}#egg=ckanext-jupyternotebook --src $CKAN_HOME_L/src/
 
 # Scheming Plugin:
 # ****************

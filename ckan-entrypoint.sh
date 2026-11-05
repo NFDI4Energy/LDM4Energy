@@ -62,7 +62,7 @@ write_config () {
     "smtp.server = postfix" \
     "ckan.views.default_views = image_view text_view video_view officedocs_view pdf_view tib_cadviewer" \
     "smtp.mail_from = admin@datahub.com" \
-    "ckan.plugins = ldm_schema downloadall graph_viewer semantictags iam4nfdi fedorkg advancedstats stats text_view image_view datacomparison_view datacomparison_explorer_view resource_proxy officedocs_view webpage_view video_view TIBtheme pdf_view scheming_datasets tibimport jupyternotebook doi citation scheming_tibupdateresources cadviewer kgcreation falcon tib_matomo email_notify Code2NB" \
+    "ckan.plugins = ldm_schema scheming_tibupdateresources downloadall graph_viewer semantictags iam4nfdi fedorkg advancedstats stats text_view image_view datacomparison_view datacomparison_explorer_view resource_proxy officedocs_view webpage_view video_view TIBtheme pdf_view scheming_datasets tibimport jupyternotebook doi citation cadviewer kgcreation falcon matomo email_notify Code2NB" \
     "ckan.datapusher.formats = csv xls xlsx tsv application/csv application/vnd.ms-excel application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" \
     "ckan.max_resource_size = CKAN_MAX_RESOURCE_SIZE" \
     "ckan.site_title = LDM" \
@@ -79,7 +79,7 @@ write_config () {
 
   echo "CONFIG FedORKG"
   ckan config-tool -s app:main $CONFIG \
-    "ckanext.fedorkg.llm.model = o4-mini" \
+    "ckanext.fedorkg.llm.model = gpt-5.4-mini-2026-03-17" \
     "ckanext.fedorkg.llm.api_key = ${OPENAI_API_KEY}"
   echo "CONFIG FedORKG DONE"
 
