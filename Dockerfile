@@ -146,9 +146,9 @@ ARG VER_CKANEXT_CITATION="2387fca"
 ARG VER_CKANEXT_DOI="6fda79a"
 ARG VER_CKANEXT_CADVIEWER="82fd9ad"
 ARG VER_CKANEXT_GRAPHVIEWER="aa4eec6"
-ARG VER_CKANEXT_THEMELDMTIB="2.1.0-n4e"
 ARG VER_CKANEXT_EMAILNOTIFY="0.1.0"
 ARG VER_CKANEXT_TIBIMPORT="5aa8adf"
+ARG VER_CKANEXT_MCPASSISTANT="c89be5f"
 
 # CADVIEWER
 # ***********
@@ -223,6 +223,10 @@ RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-TIBimport@${VER_C
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-email_notify@v${VER_CKANEXT_EMAILNOTIFY}#egg=ckanext-email_notify --src $CKAN_HOME_L/src/ &&\
     ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-email_notify/refs/tags/v${VER_CKANEXT_EMAILNOTIFY}/requirements.txt
 
+# LDM Assistant Plugin (natural-language questions via LLM + CKAN MCP server):
+# ***********
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-mcp_assistant@${VER_CKANEXT_MCPASSISTANT}#egg=ckanext-mcp_assistant --src $CKAN_HOME_L/src/ 
+
 # DOI Plugin:
 # ***********
 RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-doi@${VER_CKANEXT_DOI}#egg=ckanext-doi --src $CKAN_HOME_L/src/ &&\
@@ -274,5 +278,6 @@ RUN chmod +x /ckan-entrypoint.sh
 ENTRYPOINT ["sh", "/ckan-entrypoint.sh"]
 
 # Run command for running CKAN
-CMD ["ckan","-c","/etc/ckan/default/ckan.ini", "run", "--host", "0.0.0.0"]
+# --threaded: one slow request (e.g. an LDM Assistant answer, 10-60 s) must not block the whole site
+CMD ["ckan","-c","/etc/ckan/default/ckan.ini", "run", "--host", "0.0.0.0", "--threaded"]
 
