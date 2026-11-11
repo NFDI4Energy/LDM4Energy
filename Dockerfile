@@ -51,27 +51,16 @@ RUN ckan-pip install --no-cache-dir --upgrade pip && \
 
 # Install the CKAN source code into your virtualenv.
 COPY requirements.txt $CKAN_HOME_L/requirements.txt
+COPY patch_and_install.py $CKAN_HOME_L/patch_and_install.py
 RUN git clone --branch $CKAN_VER https://github.com/ckan/ckan.git $CKAN_HOME_L/src/ckan && \
-    ckan-pip install -e $CKAN_HOME_L/src/ckan/ && \
-    ckan-pip install --no-cache-dir --upgrade -r $CKAN_HOME_L/requirements.txt
-
-# Add customized TIB requirements files
-# ONLY FOR PRODUCTION MODE: "Only for Development/Debug mode" area in this document must be commented
-# and in ./ckan-entrypoint.sh SET "debug" to false: 
-# Line: ckan config-tool "$CONFIG" -s DEFAULT -e "debug = false"
-# ***********************************************************************************************
-#COPY ./TIB-requirements.txt $CKAN_HOME_L/src/ckan/TIB-requirements.txt
-#RUN ckan-pip install --no-cache-dir --upgrade -r $CKAN_HOME_L/src/ckan/TIB-requirements.txt
-# ***********************************************************************************************
+    python3 $CKAN_HOME_L/patch_and_install.py -c $CKAN_HOME_L/requirements.txt -r $CKAN_HOME_L/src/ckan/requirements.txt && \
+    ckan-pip install -e $CKAN_HOME_L/src/ckan/
 
 # ONLY FOR DEVELOPMENT/DEBUG MODE: "Only for Production mode" area in this document must be commented
 # and in ./ckan-entrypoint.sh SET "debug" to true 
 # Line: ckan config-tool "$CONFIG" -s DEFAULT -e "debug = true"
 # ***********************************************************************************************
-COPY ./TIB-dev-requirements.txt $CKAN_HOME_L/src/ckan/TIB-dev-requirements.txt
-COPY ./TIB-requirements.txt $CKAN_HOME_L/src/ckan/TIB-requirements.txt
-RUN ckan-pip install --no-cache-dir --upgrade -r $CKAN_HOME_L/src/ckan/dev-requirements.txt
-RUN ckan-pip install --no-cache-dir --upgrade -r $CKAN_HOME_L/src/ckan/TIB-dev-requirements.txt
+# RUN ckan-pip install --no-cache-dir --upgrade -r $CKAN_HOME_L/src/ckan/dev-requirements.txt
 # ***********************************************************************************************
 
 # Reactivate your virtualenv to ensure taking changes
@@ -169,8 +158,7 @@ RUN ckan-pip install -e git+https://github.com/ckan/ckanext-pdfview@${VER_CKANEX
 
 # Falcon Plugin:
 # ******************
-RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-falcon@${VER_CKANEXT_FALCON}#egg=ckanext-falcon --src $CKAN_HOME_L/src/ &&\
-    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-falcon/${VER_CKANEXT_FALCON}/requirements.txt
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-falcon@${VER_CKANEXT_FALCON}#egg=ckanext-falcon --src $CKAN_HOME_L/src/
 
 # advancedstats Plugin:
 # ******************
@@ -179,8 +167,7 @@ RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-advancedstats@v${
 
 # datacomparison Plugin:
 # ******************
-RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-datacomparison@v${VER_CKANEXT_DATACOMPARISON}#egg=ckanext-datacomparison --src $CKAN_HOME_L/src/ &&\
-    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-datacomparison/refs/tags/v${VER_CKANEXT_DATACOMPARISON}/requirements.txt
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-datacomparison@v${VER_CKANEXT_DATACOMPARISON}#egg=ckanext-datacomparison --src $CKAN_HOME_L/src/
 
 # FedORKG Plugin:
 # ******************
@@ -215,8 +202,7 @@ RUN cp $CKAN_HOME_L/src/ckanext-ldm4energy-schema/ckanext/ldm_schema/supervisor-
 
 # TIBimport Plugin:
 # *****************
-RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-TIBimport@${VER_CKANEXT_TIBIMPORT}#egg=ckanext-tibimport --src $CKAN_HOME_L/src/ &&\
-    ckan-pip install -r https://raw.githubusercontent.com/SDM-TIB/ckanext-TIBimport/${VER_CKANEXT_TIBIMPORT}/requirements.txt
+RUN ckan-pip install -e git+https://github.com/SDM-TIB/ckanext-TIBimport@${VER_CKANEXT_TIBIMPORT}#egg=ckanext-tibimport --src $CKAN_HOME_L/src/
 
 
 # ckanext-email_notify Plugin:
