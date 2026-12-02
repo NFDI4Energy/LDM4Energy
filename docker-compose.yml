@@ -120,6 +120,31 @@ services:
       - "traefik.http.middlewares.ldmservice-cors.headers.accesscontrolalloworiginlist=*"
       - "traefik.http.services.ldmservice.loadbalancer.server.port=5000"
 
+  data-anonymization-service:
+    build:
+      context: https://github.com/SDM-TIB/SAFE-Service.git#LDM-related-changes
+      dockerfile: Dockerfile
+    image: nfdi4energy/safe-service
+    container_name: data-anonymization-service
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SAFE_PUBLIC_PREFIX=${ROOT_PATH:-}/anonymize
+      - SAFE_FRAME_ANCESTORS=self
+      - SAFE_SESSION_TTL_SECONDS=3600
+    volumes:
+      - safe_results:/app/results
+    networks:
+      - ldmnetwork
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.safe.rule=PathPrefix(`${ROOT_PATH:-}/anonymize`)"
+      - "traefik.http.routers.safe.priority=100"   # must win over the CKAN catch-all router (priority 1)
+      - "traefik.http.routers.safe.middlewares=safe-strip,safe-limit"
+      - "traefik.http.middlewares.safe-strip.stripprefix.prefixes=${ROOT_PATH:-}/anonymize"
+      - "traefik.http.middlewares.safe-limit.buffering.maxRequestBodyBytes=209715200"   # 200 MB raw upload
+      - "traefik.http.services.safe.loadbalancer.server.port=8000"
+
   db:
     build: ./postgresql-loaded/
     container_name: db

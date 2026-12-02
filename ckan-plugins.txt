@@ -14,7 +14,7 @@ jqnatividad/ckanext-officedocs@v1.1.1
 SDM-TIB/ckanext-kgcreation@78e3319
 SDM-TIB/ckanext-jupyternotebook@628a18e
 ckan/ckanext-scheming@release-3.0.0
-SDM-TIB/ckanext-ldm4energy_schema@v2.1.1-n4e
+SDM-TIB/ckanext-ldm4energy_schema@v2.2.0-n4e
 SDM-TIB/ckanext-TIBimport@5aa8adf
 SDM-TIB/ckanext-email_notify@v0.1.0
 SDM-TIB/ckanext-mcp_assistant@v2.1.0
@@ -25,3 +25,4 @@ SDM-TIB/ckanext-Code2NB@7a217a9
 SDM-TIB/ckanext-gitimport@5adb792
 SDM-TIB/ckanext-iam4nfdi@v0.2.0
 SDM-TIB/ckanext-semantictags@fe9f8119e24a523158552d027fa57721e9515a52
+SDM-TIB/ckanext-safeanonymization@v0.1.0
